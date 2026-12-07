@@ -1,0 +1,46 @@
+backend:
+  name: github
+  repo: vandalo2112-blip/AiDlab
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+site_url: https://vandalo2112-blip.github.io/AiDlab/
+display_url: https://vandalo2112-blip.github.io/AiDlab/
+
+collections:
+  - name: works
+    label: Opere
+    folder: content/works
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Titolo", name: "title", widget: "string" }
+      - { label: "Titolo inglese", name: "title_en", widget: "string", required: false }
+      - { label: "Anno", name: "year", widget: "string" }
+      - { label: "Tecnica", name: "technique", widget: "string" }
+      - { label: "Tecnica inglese", name: "technique_en", widget: "string", required: false }
+      - { label: "Immagine", name: "image", widget: "image", required: false }
+      - { label: "Descrizione", name: "description", widget: "text", required: false }
+
+  - name: exhibitions
+    label: Mostre ed eventi
+    folder: content/exhibitions
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Titolo", name: "title", widget: "string" }
+      - { label: "Titolo inglese", name: "title_en", widget: "string", required: false }
+      - { label: "Luogo", name: "place", widget: "string" }
+      - { label: "Anno", name: "year", widget: "string" }
+
+  - name: page
+    label: Contenuti pagina
+    files:
+      - name: bio
+        label: Biografia
+        file: content/bio.json
+        fields:
+          - { label: "Biografia italiana", name: "it", widget: "text" }
+          - { label: "Biografia inglese", name: "en", widget: "text" }
